@@ -27,6 +27,10 @@ Football Fan shares only what you allow on its permission screen. You can discon
 Some changes (for example deleting a post) ask you to tap **Allow** in the Football Fan app first.
 The step waits up to a minute for you; if you don't allow it in time, run the step again.
 
+## API
+
+See [API.md](API.md) for the routes these nodes use.
+
 ## Compatibility
 
 Tested with n8n 2.x.
