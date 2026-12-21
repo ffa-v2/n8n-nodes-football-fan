@@ -21,7 +21,6 @@ export class FootballFanTrigger implements INodeType {
 		description: 'Starts a workflow on a new post, comment or gift on Football Fan',
 		defaults: { name: 'Football Fan Trigger' },
 		polling: true,
-		usableAsTool: false,
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'footballFanOAuth2Api', required: true }],

@@ -4,7 +4,12 @@
 	"description": "Football Fan nodes for n8n: publish and manage posts, reply to comments, and start workflows on new posts, comments and gifts.",
 	"license": "MIT",
 	"homepage": "https://github.com/ffa-v2/n8n-nodes-football-fan#readme",
-	"keywords": ["n8n-community-node-package", "football", "football fan", "social"],
+	"keywords": [
+		"n8n-community-node-package",
+		"football",
+		"football fan",
+		"social"
+	],
 	"author": {
 		"name": "Football Fan Limited",
 		"email": "support@footballfanapp.com",
@@ -23,15 +28,22 @@
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},
-	"files": ["dist"],
+	"files": [
+		"dist"
+	],
 	"n8n": {
 		"n8nNodesApiVersion": 1,
 		"strict": true,
-		"credentials": ["dist/credentials/FootballFanOAuth2Api.credentials.js"],
-		"nodes": ["dist/nodes/FootballFan/FootballFan.node.js", "dist/nodes/FootballFan/FootballFanTrigger.node.js"]
+		"credentials": [
+			"dist/credentials/FootballFanOAuth2Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/FootballFan/FootballFan.node.js",
+			"dist/nodes/FootballFan/FootballFanTrigger.node.js"
+		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "^0.23.0",
+		"@n8n/node-cli": "^1.6.5",
 		"eslint": "9.32.0",
 		"prettier": "3.6.2",
 		"release-it": "^21.1.0",
