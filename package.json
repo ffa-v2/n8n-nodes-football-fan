@@ -1,6 +1,9 @@
 {
 	"name": "n8n-nodes-football-fan",
 	"version": "1.0.0",
+	"publishConfig": {
+		"access": "public"
+	},
 	"description": "Football Fan nodes for n8n: publish and manage posts, reply to comments, and start workflows on new posts, comments and gifts.",
 	"license": "MIT",
 	"homepage": "https://github.com/ffa-v2/n8n-nodes-football-fan#readme",
