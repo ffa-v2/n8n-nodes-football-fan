@@ -1,0 +1,12 @@
+{
+	"node": "n8n-nodes-football-fan.footballFanTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Communication"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/ffa-v2/n8n-nodes-football-fan#credentials" }
+		],
+		"primaryDocumentation": [{ "url": "https://github.com/ffa-v2/n8n-nodes-football-fan#readme" }]
+	}
+}
