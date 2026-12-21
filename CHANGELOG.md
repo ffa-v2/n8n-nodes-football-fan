@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Smaller package: build cache file left out. No changes to the nodes.
+
 ## 1.0.0
 
 - Football Fan Trigger: new post, new comment on my posts, new gift on my posts.
