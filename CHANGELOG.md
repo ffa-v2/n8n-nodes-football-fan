@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Caption is now marked as required (publishing a post and editing a caption).
+- README: worked examples and an inline API summary.
+
 ## 1.0.1
 
 - Smaller package: build cache file left out. No changes to the nodes.

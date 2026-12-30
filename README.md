@@ -27,9 +27,78 @@ Football Fan shares only what you allow on its permission screen. You can discon
 Some changes (for example deleting a post) ask you to tap **Allow** in the Football Fan app first.
 The step waits up to a minute for you; if you don't allow it in time, run the step again.
 
+## Examples
+
+### 1. Publish a text post
+
+Add a **Football Fan** node and set:
+
+| Parameter | Value |
+|---|---|
+| Resource | Post |
+| Operation | Publish |
+| Caption | `Matchday! Who's your man of the match?` |
+
+Output (shortened):
+
+```json
+{
+  "id": "8f0c2b7e-4a1d-4c55-9e2f-6b1a0d3c9e41",
+  "type": "text",
+  "status": "published",
+  "caption": "Matchday! Who's your man of the match?",
+  "counts": { "likes": 0, "comments": 0, "saves": 0, "views": 0 }
+}
+```
+
+To post a video instead, open **Additional Fields** and add **Media URL** (a public https link),
+**Media Type** `Video` and **I Made This or Have the Rights to Share It** switched on. Add
+**Publish At** to schedule it (5 minutes to 30 days ahead).
+
+### 2. Thank every fan who comments on your posts
+
+1. **Football Fan Trigger** with **Event** `New Comment on My Posts`. Each new comment comes out as:
+
+   ```json
+   {
+     "id": "c41e9a20-7b3f-4f0e-8d6a-2e5b9c1f7a33",
+     "at": "2026-12-30T18:04:11.000Z",
+     "postId": "8f0c2b7e-4a1d-4c55-9e2f-6b1a0d3c9e41",
+     "url": "https://footballfanapp.com/p/8f0c2b7e-4a1d-4c55-9e2f-6b1a0d3c9e41",
+     "text": "Saka, no question",
+     "username": "gunner_jess",
+     "gift": null
+   }
+   ```
+
+2. **Football Fan** node, connected to the trigger:
+
+   | Parameter | Value |
+   |---|---|
+   | Resource | Comment |
+   | Operation | Create |
+   | Post Name or ID | Expression: `{{ $json.postId }}` |
+   | Text | Expression: `Thanks @{{ $json.username }}!` |
+   | Options › Reply To Comment Name or ID | Expression: `{{ $json.id }}` |
+
+   The output is the new reply, with its own `id`.
+
 ## API
 
-See [API.md](API.md) for the routes these nodes use.
+The nodes use Football Fan's connected-apps API (OAuth 2.0 with PKCE) at `https://api.footballfanapp.com`:
+
+| Route | What it does |
+|---|---|
+| `POST /v1/uploads/from-url` | Fetches media from a public https link |
+| `POST /v1/posts` | Publishes a post |
+| `PATCH /v1/posts/:id` | Edits a caption |
+| `DELETE /v1/posts/:id` | Deletes a post |
+| `POST /v1/posts/:id/comments` | Comments or replies |
+| `DELETE /v1/comments/:id` | Hides a comment on your post |
+| `GET /v1/posts/:id/stats` | Gets a post's stats |
+| `GET /v1/connect/events/posts`, `/comments`, `/gifts` | Trigger polling |
+
+Full details: [API.md on GitHub](https://github.com/ffa-v2/n8n-nodes-football-fan/blob/main/API.md).
 
 ## Compatibility
 

@@ -76,6 +76,8 @@ export class FootballFan implements INodeType {
 				type: 'string',
 				typeOptions: { rows: 4 },
 				default: '',
+				required: true,
+				description: 'The text of the post, up to 2,200 characters',
 				displayOptions: { show: { operation: ['createPost', 'editCaption'] } },
 			},
 			{
