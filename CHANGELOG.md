@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- README: clearer note on when a change waits for you to tap Allow.
+
 ## 1.0.2
 
 - Caption is now marked as required (publishing a post and editing a caption).

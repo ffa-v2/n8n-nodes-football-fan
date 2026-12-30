@@ -24,8 +24,9 @@ Football Fan shares only what you allow on its permission screen. You can discon
 
 ## Allowing changes
 
-Some changes (for example deleting a post) ask you to tap **Allow** in the Football Fan app first.
-The step waits up to a minute for you; if you don't allow it in time, run the step again.
+Posting, editing captions, deleting posts and comments run straight away. If Football Fan set your
+app up to ask first, each change waits for you to tap **Allow** in the Football Fan app. The step
+waits up to a minute; if you don't allow it in time, run the step again.
 
 ## Examples
 
